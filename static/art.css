@@ -1,0 +1,70 @@
+/* ==========================================================================
+   art.css — Gallery & drawing showcase styling (attached via #+CSS: art.css).
+   Centers images with a clean matted outline and caps both width and height
+   so landscape, square, and portrait drawings keep their exact original aspect
+   ratios without any single piece towering over the others.
+   ========================================================================== */
+
+#content figure,
+#content .figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: clamp(1.85rem, 3.8vw, 2.55rem) auto;
+  padding: 0;
+  text-align: center;
+}
+
+#content figure img,
+#content .figure img,
+#content p > img:only-child {
+  display: block;
+  margin-inline: auto;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 36rem);
+  max-height: min(68vh, 30rem);
+  padding: 0.35rem;
+  background-color: var(--surface-color);
+  border: 1.5px solid color-mix(in srgb, var(--accent-color) 34%, var(--border-color));
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0.22rem 0.75rem rgba(0, 0, 0, 0.1);
+}
+
+#content figcaption,
+#content .figure p:last-child {
+  margin-top: 0.65rem;
+  margin-bottom: 0;
+  max-width: min(100%, 34rem);
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted-text);
+}
+
+/* Gallery captions read as artwork titles/dates without "Figure 1:" prefixes */
+#content figcaption .figure-number,
+#content .figure .figure-number {
+  display: none;
+}
+
+@media (max-width: 38rem) {
+  #content figure,
+  #content .figure {
+    margin: 1.5rem auto;
+  }
+
+  #content figure img,
+  #content .figure img,
+  #content p > img:only-child {
+    max-width: 100%;
+    max-height: min(65vh, 24rem);
+    padding: 0.25rem;
+  }
+
+  #content figcaption,
+  #content .figure p:last-child {
+    font-size: 0.85rem;
+  }
+}

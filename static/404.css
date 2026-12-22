@@ -1,0 +1,72 @@
+/* ==========================================================================
+   404.css — Vertically & horizontally centered 404 page styling.
+   Attached via #+CSS: 404.css in pages/404.org.
+   ========================================================================== */
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+#content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2rem, 6vh, 4rem) 0;
+}
+
+.notfound-box {
+  max-width: 33rem;
+  margin: 0 auto;
+}
+
+.notfound-code {
+  margin: 0 0 1rem;
+  font-size: clamp(3.1rem, 7.5vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--accent-color) 78%, var(--muted-text));
+}
+
+.notfound-code::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin: 0.85rem auto 0;
+  background-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
+}
+
+.notfound-quote {
+  margin: 0 auto 1.65rem;
+  font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.08rem);
+  line-height: 1.68;
+  color: var(--text-color);
+}
+
+#content > p:last-child {
+  margin: 0;
+}
+
+#content > p:last-child a {
+  display: inline-block;
+  padding: 0.42rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#content > p:last-child a:hover {
+  border-color: var(--accent-color);
+  background-color: var(--card-bg);
+  text-decoration: none;
+}

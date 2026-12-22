@@ -1,0 +1,242 @@
+/* ==========================================================================
+   other.css — Styling for Other page (attached via #+CSS: other.css).
+   Supports two pure-Org ways to write a media recommendation table (with
+   optional cover images, media-type badges, and mobile card stacking):
+     1. Multi-line `#+begin_media` description list (`- [img] *Name* =Type= :: Why`)
+     2. Classic Org pipe table (`#+ATTR_HTML: :class media-table`)
+   Plus optional `:class compact-list` for multi-column game/backlog lists.
+   ========================================================================== */
+
+/* ---------- 1. Multi-line Media Table (`#+begin_media` list) ---------- */
+.media {
+  margin: 1.35rem 0 1.85rem;
+  border-top: 2px solid var(--border-color);
+}
+
+.media dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(13rem, 17.5rem) 1fr;
+}
+
+.media dt,
+.media dd {
+  margin: 0;
+  padding: 0.95rem 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Subtle row highlight when hovering either column */
+.media dt:hover,
+.media dt:hover + dd,
+.media dt:has(+ dd:hover),
+.media dd:hover {
+  background-color: color-mix(in srgb, var(--surface-color) 65%, transparent);
+}
+
+.media dt {
+  display: flow-root;
+  padding-left: 0.35rem;
+  padding-right: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-color);
+}
+
+/* Hanging-indent slot when an optional cover image is present */
+.media dt:has(> img) {
+  padding-left: 4.35rem;
+}
+
+.media dt > img {
+  float: left;
+  width: 3.3rem;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  margin-left: -4rem;
+  margin-right: 0.7rem;
+  border-radius: 0.2rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  box-shadow: 0 0.12rem 0.35rem rgba(0, 0, 0, 0.1);
+}
+
+/* Media type badge (`=Anime=`, `=Game=`, `=VN=`, `=Manga=`, ...) */
+.media dt code,
+.media-table td:nth-child(2) code {
+  display: block;
+  width: fit-content;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.media dd {
+  padding-right: 0.35rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-color);
+}
+
+.media dd > :first-child { margin-top: 0; }
+.media dd > :last-child  { margin-bottom: 0; }
+
+/* ---------- 2. Classic Org Pipe Table (`#+ATTR_HTML: :class media-table`) ---------- */
+table.media-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.35rem 0 1.85rem;
+  font-size: 0.94rem;
+}
+
+.media-table th {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  padding: 0.5rem 0.65rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.media-table td {
+  padding: 0.9rem 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+}
+
+.media-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--surface-color) 65%, transparent);
+}
+
+.media-table td:first-child {
+  width: 15.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.media-table td:first-child:has(> img) {
+  padding-left: 4.3rem;
+}
+
+.media-table td:first-child > img {
+  float: left;
+  width: 3.15rem;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  margin-left: -3.85rem;
+  margin-right: 0.7rem;
+  border-radius: 0.2rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+}
+
+.media-table td:nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.media-table td:nth-child(2) code {
+  margin-top: 0.1rem;
+}
+
+.media-table td:nth-child(3) {
+  line-height: 1.65;
+}
+
+/* ---------- 3. Optional Multi-Column Backlog List (`:class compact-list`) ---------- */
+ul.compact-list {
+  columns: 13rem;
+  column-gap: 2rem;
+}
+
+ul.compact-list li {
+  break-inside: avoid;
+}
+
+/* ---------- 4. Mobile Layout (Stacked Cards, Zero Horizontal Scroll) ---------- */
+@media (max-width: 38rem) {
+  .media dl {
+    grid-template-columns: 1fr;
+  }
+
+  .media dt {
+    padding: 0.9rem 0.2rem 0.35rem;
+    border-bottom: 0;
+  }
+
+  .media dt:has(> img) {
+    padding-left: 3.85rem;
+  }
+
+  .media dt > img {
+    width: 2.95rem;
+    margin-left: -3.65rem;
+  }
+
+  .media dd {
+    padding: 0.25rem 0.2rem 0.95rem;
+    font-size: 0.92rem;
+  }
+
+  /* Turn .media-table rows into clean vertical cards instead of horizontal scroll */
+  table.media-table,
+  .media-table tbody {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .media-table thead {
+    display: none;
+  }
+
+  .media-table tbody tr {
+    display: flow-root;
+    padding: 0.85rem 0.15rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .media-table td {
+    display: block;
+    width: 100% !important;
+    padding: 0;
+    border: 0;
+  }
+
+  .media-table td:first-child:has(> img) {
+    padding-left: 3.65rem;
+  }
+
+  .media-table td:first-child > img {
+    width: 2.95rem;
+    margin-left: -3.65rem;
+  }
+
+  .media-table td:nth-child(2) {
+    margin-top: 0.28rem;
+  }
+
+  .media-table td:first-child:has(> img) + td {
+    padding-left: 3.65rem;
+  }
+
+  .media-table td:nth-child(3) {
+    clear: both;
+    padding-top: 0.5rem;
+    font-size: 0.92rem;
+  }
+}

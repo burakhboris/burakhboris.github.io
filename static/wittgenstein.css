@@ -1,0 +1,353 @@
+/* ==========================================================================
+   wittgenstein.css — Long-form essay & Wittgenstein blog formatting.
+   Attached to the "wittgenstein" source in config.el via :css "wittgenstein.css"
+   (and reusable by any future essay series or individual post via #+CSS:).
+   ========================================================================== */
+
+:root {
+  --grid-frame: #3c3836;
+}
+
+[data-theme="dark"] {
+  --grid-frame: #665c54;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --grid-frame: #665c54;
+  }
+}
+
+/* ---------- 1. Essay Rhythm & Restrained Heading Proportions ---------- */
+#content > .outline-2:first-child > h2 {
+  font-size: clamp(1.3rem, 1.18rem + 0.48vw, 1.52rem);
+  line-height: 1.3;
+  margin-bottom: 1.05em;
+}
+
+#content .outline-3 {
+  margin-top: clamp(1.95rem, 3.4vw, 2.45rem);
+}
+
+#content .outline-4 {
+  margin-top: clamp(1.5rem, 2.6vw, 1.95rem);
+}
+
+#content p {
+  line-height: 1.76;
+}
+
+/* Soft line-breaks (`\\` in Org) used for sub-paragraph transitions and
+   `a) ... \\ b) ...` theses get a subtle vertical beat so long sections
+   breathe instead of collapsing into dense walls of text. */
+#content p br {
+  display: block;
+  content: "";
+  margin-top: 0.32em;
+}
+
+/* ---------- 2. Centered, Relative-Sized Pictures & Figures ---------- */
+figure,
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: clamp(1.5rem, 3vw, 2.2rem) auto;
+  padding: 0;
+  text-align: center;
+}
+
+figure img,
+.figure img,
+#content p > img:only-child {
+  display: block;
+  margin-inline: auto;
+  width: auto;
+  max-width: min(82%, 36rem);
+  max-height: 74vh;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0.2rem 0.85rem rgba(0, 0, 0, 0.08);
+}
+
+/* Relative width modifiers (#+ATTR_HTML: :class wide-img / compact-img / full-img) */
+figure img.wide-img,
+.figure img.wide-img,
+img.wide-img {
+  width: 78%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+figure img.compact-img,
+.figure img.compact-img,
+img.compact-img {
+  width: 44%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+figure img.full-img,
+.figure img.full-img,
+img.full-img {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+figcaption,
+.figure p:last-child {
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+  max-width: 86%;
+  text-align: center;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--muted-text);
+}
+
+figcaption .figure-number {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* ---------- 3. Philosophical Blockquotes & § Citations ---------- */
+/* Upright roman text preserves Wittgenstein's /italic/ emphasis; the inset
+   card, left rust bar, subtle opening quote mark, compact scale, and
+   right-aligned citation footer make it unmistakably a quotation. */
+blockquote {
+  position: relative;
+  margin: clamp(1.35rem, 2.6vw, 1.75rem) clamp(0.4rem, 2.2vw, 1.4rem);
+  padding: 0.9rem 1.25rem 0.85rem 2.25rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-color);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: normal;
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: color-mix(in srgb, var(--text-color) 90%, var(--muted-text));
+}
+
+blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.34rem;
+  left: 0.58rem;
+  font-family: Georgia, "Times New Roman", var(--font-serif);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent-color) 42%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+blockquote i,
+blockquote em {
+  font-style: italic;
+  color: var(--text-color);
+}
+
+blockquote p + p {
+  margin-top: 0.72em;
+}
+
+/* Org exports trailing "- Philosophical Investigations, §31" lines inside
+   #+begin_quote as a single-item ul.org-ul; render those as a clean
+   right-aligned source footer while leaving real multi-item lists intact. */
+blockquote ul.org-ul:last-child:has(> li:only-child) {
+  list-style: none;
+  padding: 0.45rem 0 0;
+  margin: 0.65rem 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 80%, transparent);
+  font-style: normal;
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+  color: var(--muted-text);
+  text-align: right;
+}
+
+blockquote ul.org-ul:last-child > li:only-child::before {
+  content: "— ";
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* ---------- 4. Socratic / Interlocutor Dialogues (#+begin_dialogue) ---------- */
+/* Distinct from historical quotations: lighter parchment surface, muted border,
+   no quotation glyph, and clear turn-by-turn vertical spacing. */
+.dialogue {
+  margin: clamp(1.35rem, 2.6vw, 1.75rem) clamp(0.4rem, 2.2vw, 1.4rem);
+  padding: clamp(0.85rem, 2vw, 1.05rem) clamp(1rem, 2.4vw, 1.3rem);
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--muted-text);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+
+.dialogue > :first-child { margin-top: 0; }
+.dialogue > :last-child  { margin-bottom: 0; }
+
+#content .dialogue p br {
+  margin-top: 0.48em;
+}
+
+.dialogue dl { margin: 0; }
+.dialogue dt {
+  font-weight: 600;
+  font-style: italic;
+  margin-top: 0.55em;
+}
+.dialogue dt:first-child { margin-top: 0; }
+.dialogue dd { margin-left: 1.25em; }
+
+/* ---------- 5. §48 Colour Grids (#+begin_colorgrid) ---------- */
+.sq-grid {
+  --cell: clamp(2rem, 8vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), var(--cell));
+  grid-auto-rows: var(--cell);
+  width: max-content;
+  max-width: 100%;
+  margin: clamp(1.3rem, 2.6vw, 1.75rem) auto;
+  gap: 0.08rem;
+  background-color: var(--grid-frame);
+  border: 0.08rem solid var(--grid-frame);
+  border-radius: 0.15rem;
+  box-sizing: content-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sq-grid > span { display: block; }
+.sq-grid .R { background-color: #c0392b; }
+.sq-grid .G { background-color: #27ae60; }
+.sq-grid .B { background-color: #1d2021; }
+.sq-grid .W { background-color: #fdfdfd; }
+
+/* ---------- 6. Footnotes ---------- */
+a.footref {
+  font-weight: 600;
+  padding: 0 0.12em;
+}
+
+#footnotes {
+  margin-top: clamp(2.25rem, 4.5vw, 3.1rem);
+}
+
+#text-footnotes {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--muted-text);
+}
+
+.footdef {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  column-gap: 0.35em;
+  align-items: baseline;
+  margin-bottom: 0.7em;
+}
+
+.footdef > sup {
+  top: 0;
+  font-size: 0.86em;
+  text-align: right;
+}
+
+.footdef .footpara {
+  color: var(--text-color);
+}
+
+.footdef p.footpara {
+  margin: 0;
+}
+
+/* ---------- 7. Tablet & Mobile Blog Adaptations ---------- */
+@media (max-width: 48rem) {
+  figure img.wide-img,
+  .figure img.wide-img,
+  img.wide-img {
+    width: 90%;
+  }
+
+  figure img.compact-img,
+  .figure img.compact-img,
+  img.compact-img {
+    width: 60%;
+  }
+
+  blockquote,
+  .dialogue {
+    margin-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  #content > .outline-2:first-child > h2 {
+    font-size: clamp(1.2rem, 1.1rem + 0.8vw, 1.38rem);
+    line-height: 1.3;
+  }
+
+  figure,
+  .figure {
+    margin: 1.35rem auto;
+  }
+
+  figure img,
+  .figure img,
+  #content p > img:only-child,
+  figure img.wide-img,
+  .figure img.wide-img,
+  img.wide-img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  figure img.compact-img,
+  .figure img.compact-img,
+  img.compact-img {
+    width: 80%;
+  }
+
+  figcaption,
+  .figure p:last-child {
+    max-width: 100%;
+    font-size: 0.85rem;
+  }
+
+  blockquote {
+    margin: 1.2rem 0;
+    padding: 0.8rem 0.95rem 0.78rem 1.95rem;
+  }
+
+  blockquote::before {
+    left: 0.45rem;
+    font-size: 1.85rem;
+  }
+
+  .dialogue {
+    margin: 1.2rem 0;
+    padding: 0.78rem 0.95rem;
+  }
+
+  .sq-grid {
+    --cell: clamp(1.85rem, 14vw, 3.25rem);
+  }
+
+  /* Larger tap area for inline footnote links on touch screens */
+  a.footref,
+  a.footnum {
+    padding: 0.15em 0.22em;
+  }
+}
+
