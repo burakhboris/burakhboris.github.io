@@ -37,15 +37,6 @@
   line-height: 1.76;
 }
 
-/* Soft line-breaks (`\\` in Org) used for sub-paragraph transitions and
-   `a) ... \\ b) ...` theses get a subtle vertical beat so long sections
-   breathe instead of collapsing into dense walls of text. */
-#content p br {
-  display: block;
-  content: "";
-  margin-top: 0.32em;
-}
-
 /* ---------- 2. Centered, Relative-Sized Pictures & Figures ---------- */
 figure,
 .figure {
@@ -197,10 +188,6 @@ blockquote ul.org-ul:last-child > li:only-child::before {
 .dialogue > :first-child { margin-top: 0; }
 .dialogue > :last-child  { margin-bottom: 0; }
 
-#content .dialogue p br {
-  margin-top: 0.48em;
-}
-
 .dialogue dl { margin: 0; }
 .dialogue dt {
   font-weight: 600;
@@ -269,7 +256,12 @@ a.footref {
 }
 
 .footdef p.footpara {
+  display: block;
   margin: 0;
+}
+
+.footdef p.footpara + p.footpara {
+  margin-top: 0.45em;
 }
 
 /* ---------- 7. Tablet & Mobile Blog Adaptations ---------- */
@@ -350,4 +342,3 @@ a.footref {
     padding: 0.15em 0.22em;
   }
 }
-

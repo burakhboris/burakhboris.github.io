@@ -706,6 +706,7 @@ a.draft-link::after {
   }
 }
 
+/* ---------- 9. Random-Quote Site Footer ---------- */
 .site-footer {
   margin-top: clamp(2.75rem, 5vw, 3.75rem);
   padding-top: 1rem;
@@ -726,6 +727,44 @@ a.draft-link::after {
   margin-bottom: 0;
   font-size: 0.85rem;
   color: var(--muted-text);
+}
+
+.reading-time {
+  margin: -0.35rem 0 1.25rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted-text);
+}
+
+/* "Posted … · Updated …" line injected under titles of pages with #+DATE */
+.post-meta {
+  margin: -0.35rem 0 1.25rem;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.post-meta:has(+ .reading-time) {
+  margin-bottom: 0;
+}
+
+.post-meta + .reading-time {
+  margin-top: 0;
+}
+
+.post-meta-sep {
+  opacity: 0.6;
+}
+
+/* Quotes have 1rem extra left padding for the “ glyph; undo it so centered
+   lines sit in the middle of the quote card */
+blockquote .org-center {
+  margin-left: -1rem;
+}
+
+a.footback {
+  margin-left: 0.35em;
+  font-size: 0.86em;
+  white-space: nowrap;
 }
 
 /* ---------- 10. Collapsible Table of Contents (`#+OPTIONS: toc:2`) ---------- */
@@ -811,6 +850,14 @@ details.toc > summary:hover {
   border-top: 1px solid var(--border-color);
 }
 
+.series-nav:not(:has(.series-index)) {
+  grid-template-columns: 1fr 1fr;
+}
+
+.series-nav:not(:has(.series-index)) > .series-slot-empty:nth-child(2):nth-last-child(2) {
+  display: none;
+}
+
 .series-link {
   display: flex;
   flex-direction: column;
@@ -876,6 +923,3 @@ details.toc > summary:hover {
     align-items: flex-start;
   }
 }
-
-.series-nav:not(:has(.series-index)) { grid-template-columns: 1fr 1fr; }
-.series-nav:not(:has(.series-index)) > .series-slot-empty:nth-child(2):nth-last-child(2) { display: none; }
